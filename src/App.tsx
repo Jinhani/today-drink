@@ -3,14 +3,23 @@ import { useState } from "react";
 
 function App() {
     const [isEntered, setIsEntered] = useState(false);
+    function handleEnter() {
+        setIsEntered(true);
+    }
+    function handleExit() {
+        setIsEntered(false);
+    }
     return (
         <div>
             {isEntered ? (
-                <h1>카페 내부</h1>
+                <div>
+                    <h1>카페 내부</h1>
+                    <button onClick={handleExit}>나가기</button>
+                </div>
             ) : (
                 <div>
                     <h1>오늘의 음료</h1>
-                    <button>들어가기</button>
+                    <button onClick={handleEnter}>들어가기</button>
                 </div>
             )}
         </div>
